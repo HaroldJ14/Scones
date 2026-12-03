@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,116 +6,423 @@
 
         <meta charset="utf-8">
 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+
         <title>
-            
-            Scones!
-            
+
+            Blueberry Scones!
+
         </title>
-        
+
+        <style>
+
+            @keyframes slide {
+
+                from {
+
+                    opacity: 0;
+
+                    transform: translateY(-50px);
+
+                }
+
+                to {
+
+                    opacity: 1;
+
+                    transform: translateY(0);
+
+                }
+
+            }
+
+            body {
+
+                background: linear-gradient(rgb(255, 255, 175), rgb(255, 255, 235));
+
+                font-family: "Fredoka", sans-serif;
+
+                font-weight: 400;
+
+                font-style: normal;
+
+            }
+
+            #list {
+
+                display: flex;
+
+                gap: 10px;
+
+                flex-direction: column;
+
+                align-items: center;
+
+            }
+
+            .card {
+
+                background-color: white;
+
+                color: black;
+
+                width: 480px;
+
+                max-width: 100%;
+
+                border-radius: 30px;
+
+                box-shadow: 10px 10px 8px 4px rgba(0, 0, 0, 0.35),
+
+                inset 10px 10px 8px 4px rgba(0, 0, 0, 0.35);
+
+                padding: 15px;
+
+                box-sizing: border-box;
+
+                transition: transform 0.2s ease,
+
+                border-color 0.2s ease;
+
+                border: 6px ridge rgb(75, 75, 255);
+
+            }
+
+            h2, h1 {
+
+                text-align: center;
+
+            }
+
+            .card h2 {
+
+                color: rgb(75, 75, 255);
+
+                text-shadow: 0px 0px 18px rgba(85, 0, 120, 0.5);
+
+            }
+
+            .card:hover {
+
+                transform: scale(1.03);
+
+                border: 6px ridge rgb(150, 75, 255);
+
+                color: rgb(75, 75, 125);
+
+            }
+
+            .card h2:hover {
+
+                color: rgb(125, 125, 255);
+
+            }
+
+            li {
+
+                transition: color 0.2s ease,
+
+                transform 0.2s ease;
+
+            }
+
+            li:hover {
+
+                color: rgb(0, 0, 255);
+
+                transform: scale(1.03);
+
+            }
+
+            h1:hover, .card h2:hover {
+
+                transform: scale(1.075);
+
+            }
+
+            h1, .card h2 {
+
+                transition: transform 0.2s ease;
+
+            }
+
+            #ingredients {
+
+                animation: slide 1s ease;
+
+            }
+
+            #instructions {
+
+                animation: slide 2s ease;
+
+            }
+
+            #tips {
+
+                animation: slide 3s ease;
+
+            }
+
+            h1 {
+
+                color: rgb(150, 150, 255);
+
+                font-size: 60px;
+                
+                text-shadow:
+                    2px 2px 0 rgb(75, 75, 200),
+                    -2px -2px 0 rgb(75, 75, 200),
+                    2px -2px 0 rgb(75, 75, 200),
+                    -2px 2px 0 rgb(75, 75, 200),
+                    4px 4px 8px rgba(0, 0, 235, 0.35);
+
+            }
+
+            html {
+
+                scroll-behavior: smooth;
+
+            }
+
+            .button {
+
+                background-color: rgb(120, 120, 255);
+
+                border-radius: 6px;
+
+                border: 6px solid rgb(75, 75, 225);
+
+                box-shadow: 0px 0px 25px rgba(125, 125, 255, 0.8);
+
+                transition: transform 0.2s ease, background-color 0.2s ease;
+
+                color: rgb(180, 180, 255);
+
+                cursor: pointer;
+
+                font-family: "Fredoka", sans-serif;
+
+                font-weight: 400;
+
+                font-size: 16px;
+
+                text-decoration: none;
+
+                padding: 10px 12px;
+
+            }
+
+            .button:hover {
+
+                background-color: rgb(80, 80, 255);
+
+                transform: scale(1.1);
+
+                color: white;
+
+            }
+
+            #pb {
+
+                width: 160px;
+
+                min-height: 55px;
+
+                font-size: 20px;
+
+                font-family: "Fredoka", sans-serif;
+
+            }
+
+            @media (max-width: 520px) {
+
+                h1 {
+
+                    font-size: 40px;
+
+                }
+
+            }
+
+            @media print {
+
+                body {
+
+                    background: white;
+
+                }
+
+                .card {
+
+                    box-shadow: none;
+
+                    border: 1px solid black;
+
+                    break-inside: avoid;
+
+                }
+
+                .button {
+
+                    display: none;
+
+                }
+
+            }
+
+        </style>
+
     </head>
 
     <body>
 
-        <h1>
+        <h1 id="title">
 
-            Scones Recipe!
-        
+            Blueberry Scones Recipe!
+
         </h1>
-        
-        <section id="ingredients">
-            
-            <h2>
-            
-                Ingredients:
-            
-            </h2>
-        
-            <ul>
-            
-                <li>
-                
-                    3 cups of all purpose flour
 
-                </li>
-                
-                <li>
-                    
-                    1/4 cup of granulated sugar
+        <section id="list">
 
-                </li>
+            <div id="ingredients" class="card">
 
-                <li>
-                    
-                    2 teaspoons of baking powder
+                <h2>
 
-                </li>
+                    Ingredients
 
-                <li>
-                    
-                    1/2 teaspoon of baking soda
+                </h2>
 
-                </li>
-                
-                <li>
-                    
-                    1/2 teaspoon of kosher salt
-                    
-                </li>
-                
-                <li>
-                    
-                    1 1/4 cups of heavy cream
-                    
-                    <ul>
-                        
-                        <li>
-                            
-                            Make sure to set aside some extra!
-                            
-                        </li>
-                        
-                    </ul>
+                <hr>
 
-                </li>
+                <ul>
 
-                <li>
-                
-                    1 egg
+                    <li>
 
-                </li>
+                        6 cups of all purpose flour
 
-                <li>
-                    
-                    1/2 cup of unsalted butter
-                    
-                    <ul>
+                    </li>
 
-                         <li>
-                    
-                            Make sure the butter is chilled!
+                    <li>
 
-                        </li>
-                        
-                    </ul>
-                </li>
-                
-                <li>
-                    
-                    1 cup of blueberries
-                    
-                </li>
+                        1/2 cup of granulated sugar
 
-                 <li>
-                    
-                    1 teaspoon of vanilla extract (optional)
-                    
-                </li>
-                
-            </ul>
+                    </li>
 
-        </section>
+                    <li>
 
-        <section  id="instructions">
+                        4 teaspoons of baking powder
+
+                    </li>
+
+                    <li>
+
+                        1 teaspoon of baking soda
+
+                    </li>
+
+                    <li>
+
+                        1 teaspoon of kosher salt
+
+                    </li>
+
+                    <li>
+
+                        2 1/2 cups of heavy cream
+
+                        <ul>
+
+                            <li>
+
+                                Make sure to set aside some extra!
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+                    <li>
+
+                        2 eggs
+
+                    </li>
+
+                    <li>
+
+                        1 cup of unsalted butter
+
+                        <ul>
+
+                            <li>
+
+                                Make sure the butter is chilled!
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+                    <li>
+
+                        2 cups of blueberries
+
+                    </li>
+
+                    <li>
+
+                        2 teaspoons of vanilla extract (optional)
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div id="tools" class="card">
+
+                <h2>
+
+                    Tools
+
+                </h2>
+
+                <hr>
+
+                <ul>
+
+                    <li>
+
+                        Large bowl for mixing.
+
+                    </li>
+
+                    <li>
+
+                        Tray for scones.
+
+                    </li>
+
+                    <li>
+
+                        Oven
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div id="instructions" class="card">
 
                 <h2>
 
@@ -122,72 +430,120 @@
 
                 </h2>
 
-                    <ol>
-                        
-                        <li>
-                            
-                             Preheat the oven to 375℉ (~190℃)
-                            
-                        </li>
+                <hr>
 
-                        <li>
-                            
-                             Put the flour, sugar, baking powder, salt, and baking soda into one bowl, and then mix well.
-                            
-                        </li>
+                <ol>
 
-                        <li>
-                            
-                             Chop the butter into small squares, then add it to your dry bowl, and mix until it looks like corn meal.
-                            
-                        </li>
+                    <li>
 
-                        <li>
-                            
-                             Add blueberries and mix.
-                            
-                        </li>
+                        Preheat the oven to 375℉ (~190℃)
 
-                        <li>
-                            
-                             Whisk the egg (add the vanilla if you want) and add it to the mix.
-                            
-                        </li>
+                    </li>
 
-                        <li>
-                            
-                            Add the whipping cream to the mix.
-                            
-                        </li>
+                    <li>
 
-                        <li>
-                            
-                            Mix well.
-                            
-                        </li>
-                        
-                        <li>
-                            
-                            Cut into pieces however you want, then use the extra whipping cream to cover the scones, kind of like an eggwash.
-                            
-                        </li>
+                        Put the flour, sugar, baking powder, salt, and baking soda into one bowl, and then mix well.
 
-                        <li>
-                            
-                            Put into the oven for 25 minutes or until golden brown
-                            
-                        </li>
+                    </li>
 
-                        <li>
-                            
-                            Enjoy!
-                            
-                        </li>
+                    <li>
 
-                    </ol>
-                        
+                        Chop the butter into small squares, then add it to your dry bowl, and mix until it looks like corn meal.
+
+                    </li>
+
+                    <li>
+
+                        Add blueberries and mix gently.
+
+                    </li>
+
+                    <li>
+
+                        Whisk the eggs (add the vanilla if you want) and add it to the mix.
+
+                    </li>
+
+                    <li>
+
+                        Add the whipping cream to the mix.
+
+                    </li>
+
+                    <li>
+
+                        Mix well & gently.
+
+                    </li>
+
+                    <li>
+
+                        Cut into pieces however you want, then use the extra whipping cream to cover the scones, kind of like an eggwash.
+
+                    </li>
+
+                    <li>
+
+                        Put into the oven for 25 minutes or until golden brown.
+
+                    </li>
+
+                    <li>
+
+                        Enjoy!
+
+                    </li>
+
+                </ol>
+
+            </div>
+
+            <div id="tips" class="card">
+
+                <h2>
+
+                    Tips
+
+                </h2>
+
+                <ul>
+
+                    <li>
+
+                        Keep the butter chilled, only get it out when you are about to cut.
+
+                    </li>
+
+                    <li>
+
+                        Don't overmix the dough, or the scones may become tough.
+
+                    </li>
+
+                    <li>
+
+                        Mix the blueberries in gently to avoid crushing them.
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <a href="#title" id="btt" class="button">
+
+                Back to Top
+
+            </a>
+
+            <button id="pb" class="button" onclick="window.print()">
+
+                Print Recipe
+
+            </button>
+
         </section>
-    
+
     </body>
-    
+
 </html>
