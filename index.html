@@ -154,21 +154,39 @@
 
             }
 
-            #ingredients {
+             #batch-scaler {
 
                 animation: slide 1s ease;
 
             }
 
-            #instructions {
+            #ingredients {
 
                 animation: slide 2s ease;
 
             }
 
-            #tips {
+            #tools {
 
                 animation: slide 3s ease;
+
+            }
+
+            #instructions {
+
+                animation: slide 4s ease;
+
+            }
+
+            #tips {
+
+                animation: slide 5s ease;
+
+            }
+
+            #oven-timer {
+
+                animation: slide 6s ease;
 
             }
 
@@ -515,6 +533,107 @@
                 font-size: 18px;
                 
             }
+
+            
+            /* BAKING CHECKLIST */
+
+            #checklist {
+                background: linear-gradient(
+                    135deg,
+                    rgb(240, 240, 255),
+                    rgb(255, 255, 255)
+                );
+
+                border: 3px solid rgb(125, 125, 255);
+                border-radius: 20px;
+
+                padding: 15px;
+                margin-top: 20px;
+
+                box-shadow: 0px 0px 15px rgba(100, 100, 255, 0.2);
+            }
+
+            #checklist h3 {
+                color: rgb(75, 75, 200);
+                text-align: center;
+                font-size: 23px;
+            }
+
+            #progress {
+                text-align: center;
+                color: rgb(90, 75, 180);
+                font-size: 18px;
+                font-weight: bold;
+            }
+
+            #progress-bar {
+                width: 100%;
+                height: 18px;
+
+                accent-color: rgb(100, 100, 255);
+
+                border-radius: 20px;
+                overflow: hidden;
+            }
+
+            .checklist-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+
+                padding: 8px;
+                margin: 5px 0;
+
+                border-radius: 10px;
+
+                transition: background-color 0.2s ease transform 0.2s ease;
+            }
+
+            .checklist-item:hover {
+                background-color: rgb(235, 235, 255);
+            }
+
+            .checklist-item input {
+                width: 18px;
+                height: 18px;
+
+                accent-color: rgb(100, 100, 255);
+
+                cursor: pointer;
+                flex-shrink: 0;
+            }
+
+            .checklist-item:has(input:checked) {
+                color: rgb(125, 125, 160);
+                text-decoration: line-through;
+            }
+
+            #checklist-reset {
+                display: block;
+                margin: 15px auto 0;
+
+                background: rgb(125, 125, 255);
+                color: white;
+
+                border: 3px solid rgb(75, 75, 200);
+                border-radius: 12px;
+
+                padding: 8px 16px;
+
+                font-family: "Fredoka", sans-serif;
+                font-size: 16px;
+
+                cursor: pointer;
+
+                transition: transform 0.2s ease,
+                            background-color 0.2s ease;
+            }
+
+            #checklist-reset:hover {
+                background: rgb(80, 80, 255);
+                transform: scale(1.08);
+            }
+
 
 
         </style>
@@ -909,7 +1028,7 @@
             
             <div id="oven-timer" class="card">
             
-                <h2>⏲️ Scone Oven Timer ⏲️</h2>
+                <h2>Scone Oven Timer</h2>
             
                 <p id="timer-display">25:00</p>
             
