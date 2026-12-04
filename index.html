@@ -644,6 +644,33 @@
                 opacity: 0.55;
             }
 
+            
+           
+            /* INGREDIENT CHECKLIST */
+        
+            .ingredient-item {
+                position: relative;
+                padding: 6px 6px 6px 32px;
+                border-radius: 10px;
+                transition: background-color 0.2s ease,
+                            opacity 0.2s ease, transform 0.2s ease;
+            }
+        
+            .ingredient-item input {
+                position: absolute;
+                left: 0;
+                top: 8px;
+                width: 18px;
+                height: 18px;
+                accent-color: rgb(100, 100, 255);
+                cursor: pointer;
+            }
+        
+            .ingredient-item:has(input:checked) {
+                opacity: 0.5;
+                text-decoration: line-through;
+            }
+
         </style>
 
     </head>
@@ -707,37 +734,37 @@
 
                 <ul>
 
-                    <li>
+                    <li class="ingredient-item">
 
                         <span class="quantity" data-base="6">6</span> <span class="unit" data-singular="cup" data-plural="cups">cups</span> of all purpose flour
 
                     </li>
 
-                    <li>
+                    <li class="ingredient-item">
 
                         <span class="quantity" data-base="0.5">0.5</span> <span class="unit" data-singular="cup" data-plural="cups">cups</span> of granulated sugar
 
                     </li>
 
-                    <li>
+                    <li class="ingredient-item">
 
                         <span class="quantity" data-base="4">4</span> <span class="unit" data-singular="teaspoon" data-plural="teaspoons">teaspoons</span> of baking powder
 
                     </li>
 
-                    <li>
+                    <li class="ingredient-item">
 
                         <span class="quantity" data-base="1">1</span> <span class="unit" data-singular="teaspoon" data-plural="teaspoons">teaspoon</span> of baking soda
 
                     </li>
 
-                    <li>
+                    <li class="ingredient-item">
 
                         <span class="quantity" data-base="1">1</span> <span class="unit" data-singular="teaspoon" data-plural="teaspoons">teaspoon</span> of kosher salt
 
                     </li>
 
-                    <li>
+                    <li class="ingredient-item">
 
                         <span class="quantity" data-base="2.5">2.5</span> <span class="unit" data-singular="cup" data-plural="cups">cups</span> of heavy cream
 
@@ -753,13 +780,13 @@
 
                     </li>
 
-                    <li>
+                    <li class="ingredient-item">
 
                         <span class="quantity" data-base="2">2</span> <span class="unit" data-singular="egg" data-plural="eggs">eggs</span>
 
                     </li>
 
-                    <li>
+                    <li class="ingredient-item">
 
                         <span class="quantity" data-base="1">1</span> <span class="unit" data-singular="cup" data-plural="cups">cups</span> of unsalted butter
 
@@ -775,19 +802,19 @@
 
                     </li>
 
-                    <li>
+                    <li class="ingredient-item">
 
                         <span class="quantity" data-base="2">2</span> <span class="unit" data-singular="cup" data-plural="cups">cups</span> of blueberries
 
                     </li>
 
-                    <li>
+                    <li class="ingredient-item">
 
                         <span class="quantity" data-base="2">2</span> <span class="unit" data-singular="teaspoon" data-plural="teaspoons">teaspoons</span> of vanilla extract (optional)
 
                     </li>
 
-                    <li>
+                    <li class="ingredient-item">
 
                         <span class="quantity" data-base="2">1</span> <span class="unit" data-singular="teaspoon" data-plural="teaspoons">teaspoon</span> of nutmeg (optional)
 
@@ -1455,6 +1482,25 @@
             // INITIAL CHECKLIST UPDATE
         
             updateProgress();
+
+            
+            // INGREDIENT CHECKLIST
+        
+            const ingredientItems = document.querySelectorAll(".ingredient-item");
+        
+        
+            // CREATE INGREDIENT CHECKBOXES
+        
+            ingredientItems.forEach(function(item) {
+        
+                const checkbox = document.createElement("input");
+        
+                checkbox.type = "checkbox";
+        
+                item.prepend(checkbox);
+        
+            });
+
         
         </script>
 
