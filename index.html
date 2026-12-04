@@ -671,6 +671,69 @@
                 text-decoration: line-through;
             }
 
+            
+            /* RECIPE RATING */
+        
+            #rating {
+                text-align: center;
+                background: linear-gradient(135deg, rgb(245,245,255), white);
+                border: 3px solid rgb(125,125,255);
+                border-radius: 20px;
+                padding: 20px;
+                box-shadow: 0 0 15px rgba(100,100,255,0.2);
+            }
+        
+            #rating h2 {
+                color: rgb(75,75,200);
+                text-shadow: 0 0 10px rgba(100,100,255,0.4);
+            }
+        
+            #rating p {
+                color: rgb(90,75,180);
+                font-size: 17px;
+            }
+        
+            #star-rating {
+                display: flex;
+                justify-content: center;
+                gap: 8px;
+                margin: 15px 0;
+            }
+        
+            #star-rating button {
+                background: none;
+                border: none;
+                color: gray;
+                font-size: 42px;
+                cursor: pointer;
+                padding: 0;
+                transition: transform 0.2s ease,
+                            color 0.2s ease;
+            }
+        
+            #star-rating button:hover {
+                transform: scale(1.2);
+            }
+        
+            #submit-rating {
+                background: linear-gradient(135deg, rgb(100,100,255), rgb(150,100,255));
+                color: white;
+                border: none;
+                border-radius: 12px;
+                padding: 12px 22px;
+                font-family: inherit;
+                font-size: 17px;
+                cursor: pointer;
+                transition: transform 0.2s ease,
+                            box-shadow 0.2s ease;
+            }
+        
+            #submit-rating:hover {
+                transform: scale(1.05);
+                box-shadow: 0 0 12px rgba(100,100,255,0.5);
+            }
+
+
         </style>
 
     </head>
@@ -1092,6 +1155,32 @@
 
             </div>
 
+            
+            <div class="card" id="rating">
+            
+                <h2>Rate This Recipe!</h2>
+            
+                <p>How much did you enjoy these blueberry scones?</p>
+            
+                <div id="star-rating">
+            
+                    <button type="button" data-rating="1">★</button>
+                    <button type="button" data-rating="2">★</button>
+                    <button type="button" data-rating="3">★</button>
+                    <button type="button" data-rating="4">★</button>
+                    <button type="button" data-rating="5">★</button>
+            
+                </div>
+            
+                <p id="rating-message">Choose a rating!</p>
+            
+                <button type="button" id="submit-rating">
+                    Submit Rating
+                </button>
+            
+            </div>
+
+
             <a href="#title" id="btt" class="button">
 
                 Back to Top
@@ -1120,6 +1209,15 @@
 
 
         <script>
+
+            const SUPABASE_URL = "https://ttelimgnmpxvtjdawszm.supabase.co";
+
+            const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+            
+            const supabase = window.supabase.createClient(
+                SUPABASE_URL,
+                SUPABASE_KEY
+            );
         
             // PARALLAX EFFECT
         
@@ -1501,8 +1599,66 @@
         
             });
 
+            
+            // RECIPE RATING
         
+            const stars = document.querySelectorAll("#star-rating button");
+        
+            const ratingMessage = document.getElementById("rating-message");
+            const submitRating = document.getElementById("submit-rating");
+        
+            let selectedRating = 0;
+        
+        
+            // SELECT A STAR RATING
+        
+            stars.forEach(function(star) {
+        
+                star.addEventListener("click", function() {
+        
+                    selectedRating = Number(star.dataset.rating);
+        
+                    // Update star appearance
+                    stars.forEach(function(currentStar) {
+        
+                        const starRating = Number(currentStar.dataset.rating);
+        
+                        currentStar.style.color =
+                            starRating <= selectedRating
+                                ? "gold"
+                                : "gray";
+        
+                    });
+        
+                    ratingMessage.textContent =
+                        `You selected ${selectedRating} out of 5 stars!`;
+        
+                });
+        
+            });
+        
+        
+            // SUBMIT RATING
+        
+            submitRating.addEventListener("click", function() {
+        
+                if (selectedRating === 0) {
+        
+                    ratingMessage.textContent =
+                        "Please select a star rating first! ⭐";
+        
+                    return;
+        
+                }
+        
+                ratingMessage.textContent =
+                    `Thank you for rating this recipe ${selectedRating} stars!`;
+        
+            });
+
         </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     </body>
 
