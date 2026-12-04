@@ -195,7 +195,7 @@
                 color: rgb(150, 150, 255);
 
                 font-size: 60px;
-                
+
                 text-shadow:
                     2px 2px 0 rgb(75, 75, 200),
                     -2px -2px 0 rgb(75, 75, 200),
@@ -282,88 +282,88 @@
             }
 
             .scone {
-                    
+
                 position: absolute;
-                    
+
                 width: 200px;
-                    
+
                 will-change: transform;
-                
+
                 transition: filter 0.2s ease, transform 0.2s ease;
 
                 filter: drop-shadow(10px 10px 0px rgba(0, 0, 0, 0.8));
 
                 transform: translate3d(0, var(--parallax, 0px), 0) rotate(var(--rotation));
-                    
+
             }
 
             #one {
-                    
+
                 left: 80px;
-                
+
                 top: 50px;
-                
+
                 --rotation: 15deg;
-                    
+
             }
 
             #two {
-                    
+
                 right: 80px;
-                
+
                 top: 350px;
-                
+
                 --rotation: -15deg;
-                    
+
             }
 
             #three {
-                    
+
                 left: 80px;
-                
+
                 top: 675px;
-                
+
                 --rotation: -30deg;
-                    
+
             }
 
             #four {
-                    
+
                 right: 80px;
-                
+
                 top: 750px;
-                
+
                 --rotation: 45deg;
-                    
+
             }
 
             .scone:hover {
 
                 filter: drop-shadow(-5px -5px 0px rgba(0, 0, 0, 0.5));
-                
+
             }
 
             #one:hover {
                 transform: translate3d(0, var(--parallax, 0px), 0)
-                    
+
                 rotate(-15deg) scale(1.075);
             }
 
             #two:hover {
                 transform: translate3d(0, var(--parallax, 0px), 0)
-                    
+
                 rotate(15deg) scale(1.075);
             }
 
             #three:hover {
                 transform: translate3d(0, var(--parallax, 0px), 0)
-                    
+
                 rotate(30deg) scale(1.075);
             }
 
              #four:hover {
                 transform: translate3d(0, var(--parallax, 0px), 0)
-                    
+
                 rotate(-45deg) scale(1.075);
             }
 
@@ -378,163 +378,162 @@
             }
 
             #tools-to-use th:first-child,
-            
+
             #tools-to-use td:first-child {
-                
+
                 border-right: 2px solid rgb(75, 75, 255);
-                
+
             }
 
             #tools-to-use th,
-            
+
             #tools-to-use td {
-                
+
                 padding: 5px 12px;
-                
+
             }
 
             #batch-scaler {
-                
+
                 background: linear-gradient(
                     135deg,
-                    
+
                     rgb(235, 235, 255),
-                    
+
                     rgb(255, 255, 255)
-                    
+
                 );
-            
+
                 border-color: rgb(125, 100, 255);
-                
+
                 text-align: center;
-                
+
             }
-            
+
             #batch-scaler p {
-                
+
                 color: rgb(90, 75, 180);
-                
+
                 font-size: 18px;
-                
+
             }
-            
+
             #scaler-controls {
-                
+
                 display: flex;
-                
+
                 justify-content: center;
-                
+
                 align-items: center;
-                
+
                 gap: 12px;
-                
+
             }
-            
+
             #scaler-controls button {
-                
+
                 background: rgb(125, 125, 255);
-                
+
                 color: white;
-                
+
                 border: 3px solid rgb(75, 75, 200);
-                
+
                 border-radius: 12px;
-                
+
                 font-family: "Fredoka", sans-serif;
-                
+
                 font-size: 24px;
-                
+
                 width: 42px;
-                
+
                 height: 42px;
-                
+
                 cursor: pointer;
-                
+
             }
-            
+
             #batch-count {
-                
+
                 width: 75px;
-                
+
                 padding: 8px;
-                
+
                 border: 3px solid rgb(125, 125, 255);
-                
+
                 border-radius: 10px;
-                
+
                 font-family: "Fredoka", sans-serif;
-                
+
                 font-size: 18px;
-                
+
                 text-align: center;
-                
+
             }
 
             #oven-timer {
-                
+
                 background: linear-gradient(135deg, rgb(230, 235, 255), white);
-                
+
                 border-color: rgb(100, 125, 255);
-                
+
                 text-align: center;
-                
-            }
-            
-            #timer-display {
-                
-                font-size: 48px;
-                
-                font-weight: bold;
-                
-                color: rgb(75, 75, 200);
-                
-                margin: 15px 0;
-                
-                text-shadow: 2px 2px 0px rgba(75, 75, 200, 0.2);
-                
-            }
-            
-            #oven-timer button {
-                
-                background: rgb(125, 125, 255);
-                
-                color: white;
-                
-                border: 3px solid rgb(75, 75, 200);
-                
-                border-radius: 12px;
-                
-                font-family: "Fredoka", sans-serif;
-                
-                font-size: 18px;
-                
-                padding: 8px 16px;
-                
-                margin: 5px;
-                
-                cursor: pointer;
-                
-                transition: transform 0.2s ease, background 0.2s ease;
-                
-            }
-            
-            #oven-timer button:hover {
-                
-                background: rgb(90, 90, 220);
-                
-                transform: scale(1.08);
-                
-            }
-            
-            #timer-message {
-                
-                color: rgb(90, 75, 180);
-                
-                font-size: 18px;
-                
+
             }
 
-            
+            #timer-display {
+
+                font-size: 48px;
+
+                font-weight: bold;
+
+                color: rgb(75, 75, 200);
+
+                margin: 15px 0;
+
+                text-shadow: 2px 2px 0px rgba(75, 75, 200, 0.2);
+
+            }
+
+            #oven-timer button {
+
+                background: rgb(125, 125, 255);
+
+                color: white;
+
+                border: 3px solid rgb(75, 75, 200);
+
+                border-radius: 12px;
+
+                font-family: "Fredoka", sans-serif;
+
+                font-size: 18px;
+
+                padding: 8px 16px;
+
+                margin: 5px;
+
+                cursor: pointer;
+
+                transition: transform 0.2s ease, background 0.2s ease;
+
+            }
+
+            #oven-timer button:hover {
+
+                background: rgb(90, 90, 220);
+
+                transform: scale(1.08);
+
+            }
+
+            #timer-message {
+
+                color: rgb(90, 75, 180);
+
+                font-size: 18px;
+
+            }
+
             /* BAKING CHECKLIST */
 
             #checklist {
@@ -586,7 +585,9 @@
 
                 border-radius: 10px;
 
-                transition: background-color 0.2s ease transform 0.2s ease;
+                transition: background-color 0.2s ease,
+                    
+                transform 0.2s ease;
             }
 
             .checklist-item:hover {
@@ -634,7 +635,14 @@
                 transform: scale(1.08);
             }
 
+            .checklist-item input:disabled {
+                cursor: not-allowed;
+                opacity: 0.35;
+            }
 
+            .checklist-item:has(input:disabled) {
+                opacity: 0.55;
+            }
 
         </style>
 
@@ -653,38 +661,38 @@
             <div id="batch-scaler" class="card">
 
                 <h2>
-                    
+
                     Batch Scaler
-                    
+
                 </h2>
-            
+
                 <p>
-                    
+
                     How many batches are you making?
-                    
+
                 </p>
-            
+
                 <div id="scaler-controls">
-            
+
                     <button type="button" id="minus">
-                        
+
                         −
-                        
+
                     </button>
-            
+
                     <input type="number" id="batch-count"
                         min="0.5" max="10" step="0.5" value="2">
-            
+
                     <button type="button" id="plus">
-                        
+
                         +
-                        
+
                     </button>
-            
+
                 </div>
-            
+
                 <p id="batch-description">Making 2 batches!</p>
-            
+
             </div>
 
             <div id="ingredients" class="card">
@@ -800,101 +808,101 @@
                 <hr>
 
                 <table id="tools-to-use">
-                    
+
                     <tr>
-                        
+
                         <th>
-                            
+
                             Tool
-                            
+
                         </th>
-                        
+
                         <th>
-                            
+
                             Purpose
-                            
+
                         </th>
-                        
+
                     </tr>
-                    
+
                     <tr>
-                        
+
                         <td>
-                            
+
                             Measuring cups
-                        
+
                         </td>
-                        
+
                         <td>
-                            
+
                             Measure ingredients
-                        
+
                         </td>
                     </tr>
-                    
+
                     <tr>
-                        
+
                         <td>
-                            
+
                             Whisk/Fork
-                        
+
                         </td>
-                        
+
                         <td>
-                            
+
                             Whisk the eggs
-                        
+
                         </td>
-                        
+
                     </tr>
 
                     <tr>
-                        
+
                         <td>
-                            
+
                             Large bowl
-                        
+
                         </td>
-                        
+
                         <td>
-                            
+
                             Mix ingredients
-                        
+
                         </td>
-                        
+
                     </tr>
 
                     <tr>
-                        
+
                         <td>
-                            
+
                             Measuring cups
-                        
+
                         </td>
-                        
+
                         <td>
-                            
+
                             Measure ingredients
-                        
+
                         </td>
                     </tr>
 
                     <tr>
-                        
+
                         <td>
-                            
+
                             Oven
-                        
+
                         </td>
-                        
+
                         <td>
-                            
+
                             Cook ingredients
-                        
+
                         </td>
-                        
+
                     </tr>
-                    
+
                 </table>
 
             </div>
@@ -976,19 +984,19 @@
                 <div id="checklist">
 
                     <h3>Baking Progress</h3>
-                    
+
                     <p id="progress">0/10 steps completed!</p>
-                    
+
                     <progress id="progress-bar" value="0" max="10">
-                            
+
                     </progress>
-                    
+
                     <button type="button" id="checklist-reset">
-                            
+
                         Reset Checklist
-                        
+
                     </button>
-                
+
                 </div>
 
             </div>
@@ -1025,39 +1033,37 @@
 
             </div>
 
-            
             <div id="oven-timer" class="card">
-            
+
                 <h2>Scone Oven Timer</h2>
-            
+
                 <p id="timer-display">25:00</p>
-            
+
                 <button id="timer-start">Start</button>
-                
+
                 <button id="timer-pause">Pause</button>
-                
+
                 <button id="timer-reset">Reset</button>
 
                 <div id="timer-adjust">
 
                     <button id="timer-minus">
-                        
+
                         −
-                        
+
                     </button>
-                    
+
                     <button id="timer-plus">
-                        
+
                         +
-                        
+
                     </button>
 
                 </div>
-            
+
                 <p id="timer-message">Ready to bake!</p>
 
             </div>
-
 
             <a href="#title" id="btt" class="button">
 
@@ -1083,12 +1089,9 @@
 
             <img src="scone.png" alt="Blueberry scone" id="four" class="scone">
 
-
         </div>
 
 
-        
-        
         <script>
         
             // PARALLAX EFFECT
@@ -1210,7 +1213,7 @@
             batchInput.addEventListener("input", updateScaler);
         
         
-            // INITIAL UPDATE
+            // INITIAL SCALER UPDATE
         
             updateScaler();
         
@@ -1336,80 +1339,125 @@
             });
         
         
-            // INITIAL DISPLAY
+            // INITIAL TIMER DISPLAY
         
             updateTimerDisplay();
-
-            
+        
+        
             // BAKING CHECKLIST
-
+        
             const checklistItems = document.querySelectorAll(".checklist-item");
-
+        
             const progressText = document.getElementById("progress");
             const progressBar = document.getElementById("progress-bar");
             const checklistReset = document.getElementById("checklist-reset");
-
+        
             const totalSteps = checklistItems.length;
-
-            // CREATE CHECKBOXES
-
-            checklistItems.forEach(function(item) {
-
-                const checkbox = document.createElement("input");
-
-                checkbox.type = "checkbox";
-
-                item.prepend(checkbox);
-
-                checkbox.addEventListener("change", updateProgress);
-
-            });
-
-
+        
+        
             // UPDATE PROGRESS
-
+        
             function updateProgress() {
-
+        
                 const completed = document.querySelectorAll(
                     ".checklist-item input:checked"
                 ).length;
-
+        
                 progressBar.value = completed;
-
                 progressBar.max = totalSteps;
-
+        
                 progressText.textContent =
                     `${completed}/${totalSteps} steps completed!`;
-
+        
                 if (completed === totalSteps) {
+        
                     progressText.textContent =
                         "All done! Enjoy your blueberry scones! 🫐🎉";
+        
                 }
-
+        
             }
-
-
-            // RESET CHECKLIST
-
-            checklistReset.addEventListener("click", function() {
-
-                checklistItems.forEach(function(item) {
-
-                    item.querySelector("input").checked = false;
-
+        
+        
+            // CREATE CHECKBOXES
+        
+            checklistItems.forEach(function(item, index) {
+        
+                const checkbox = document.createElement("input");
+        
+                checkbox.type = "checkbox";
+        
+                // Only the first step starts unlocked
+                checkbox.disabled = index !== 0;
+        
+                item.prepend(checkbox);
+        
+                checkbox.addEventListener("change", function() {
+        
+                    // Unchecking a step also unchecks every later step
+                    if (!checkbox.checked) {
+        
+                        checklistItems.forEach(function(laterItem, laterIndex) {
+        
+                            if (laterIndex > index) {
+        
+                                laterItem.querySelector("input").checked = false;
+        
+                            }
+        
+                        });
+        
+                    }
+        
+                    // Lock or unlock steps based on the previous step
+                    checklistItems.forEach(function(currentItem, currentIndex) {
+        
+                        const currentCheckbox = currentItem.querySelector("input");
+        
+                        if (currentIndex === 0) {
+                            currentCheckbox.disabled = false;
+                        } else {
+        
+                            const previousCheckbox =
+                                checklistItems[currentIndex - 1].querySelector("input");
+        
+                            currentCheckbox.disabled = !previousCheckbox.checked;
+        
+                        }
+        
+                    });
+        
+                    updateProgress();
+        
                 });
-
-                updateProgress();
-
+        
             });
-
-
-            // INITIAL UPDATE
-
+        
+        
+            // RESET CHECKLIST
+        
+            checklistReset.addEventListener("click", function() {
+        
+                checklistItems.forEach(function(item, index) {
+        
+                    const checkbox = item.querySelector("input");
+        
+                    checkbox.checked = false;
+                    checkbox.disabled = index !== 0;
+        
+                });
+        
+                updateProgress();
+        
+            });
+        
+        
+            // INITIAL CHECKLIST UPDATE
+        
             updateProgress();
         
         </script>
-        
+
     </body>
 
 </html>
