@@ -1207,6 +1207,7 @@
 
         </div>
 
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
         <script>
 
@@ -1638,27 +1639,44 @@
             });
         
         
-            // SUBMIT RATING
+          // SUBMIT RATING
+
+        submitRating.addEventListener("click", async function() {
         
-            submitRating.addEventListener("click", function() {
-        
-                if (selectedRating === 0) {
-        
-                    ratingMessage.textContent =
-                        "Please select a star rating first! ⭐";
-        
-                    return;
-        
-                }
+            if (selectedRating === 0) {
         
                 ratingMessage.textContent =
-                    `Thank you for rating this recipe ${selectedRating} stars!`;
+                    "Please select a star rating first! ⭐";
         
-            });
+                return;
+        
+            }
+        
+            ratingMessage.textContent = "Submitting rating...";
+        
+            const { error } = await supabase
+                .from("ratings")
+                .insert([
+                    { rating: selectedRating }
+                ]);
+        
+            if (error) {
+        
+                console.error(error);
+        
+                ratingMessage.textContent =
+                    "Oops! Something went wrong. Please try again.";
+        
+                return;
+        
+            }
+        
+            ratingMessage.textContent =
+                `Thank you for rating this recipe ${selectedRating} stars! 🎉`;
+        
+        });
 
         </script>
-
-        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     </body>
 
