@@ -1191,388 +1191,431 @@
 
         </div>
 
+
         <script>
-
+        
             // PARALLAX EFFECT
-
+        
             const one = document.getElementById("one");
             const two = document.getElementById("two");
             const three = document.getElementById("three");
             const four = document.getElementById("four");
-
+        
             window.addEventListener("scroll", function() {
-
+        
                 const scroll = window.scrollY;
-
+        
                 one.style.setProperty("--parallax", `${scroll * 0.375}px`);
                 two.style.setProperty("--parallax", `${scroll * 0.5}px`);
                 three.style.setProperty("--parallax", `${scroll * 0.75}px`);
                 four.style.setProperty("--parallax", `${scroll * 0.875}px`);
-
+        
             }, { passive: true });
-
-
+        
+        
             // BATCH SCALER
-
+        
             const batchInput = document.getElementById("batch-count");
             const quantities = document.querySelectorAll(".quantity");
-
+        
             const plus = document.getElementById("plus");
             const minus = document.getElementById("minus");
-
+        
             const batchDescription = document.getElementById("batch-description");
-
-
+        
+        
             // FRACTION FORMATTER
-
+        
             function formatFraction(number) {
-
+        
                 let whole = Math.floor(number);
                 let numerator = Math.round((number - whole) * 16);
                 let denominator = 16;
-
+        
                 if (numerator === 16) {
                     whole++;
                     numerator = 0;
                 }
-
+        
                 function gcd(a, b) {
                     return b === 0 ? a : gcd(b, a % b);
                 }
-
+        
                 if (numerator !== 0) {
                     const divisor = gcd(numerator, denominator);
                     numerator /= divisor;
                     denominator /= divisor;
                 }
-
+        
                 if (numerator === 0) return String(whole);
                 if (whole === 0) return `${numerator}/${denominator}`;
-
+        
                 return `${whole} ${numerator}/${denominator}`;
-
+        
             }
-
-
+        
+        
             // UPDATE SCALER
-
+        
             function updateScaler() {
-
+        
                 const batches = Number(batchInput.value);
-
+        
                 if (!Number.isFinite(batches) || batches < 0.5 || batches > 10) return;
-
+        
                 quantities.forEach(function(item) {
-
+        
                     const base = Number(item.dataset.base);
                     const amount = base * (batches / 2);
-
+        
                     item.textContent = formatFraction(amount);
-
+        
                     const unit = item.parentElement.querySelector(".unit");
-
+        
                     if (unit) {
                         unit.textContent = amount === 1
                             ? unit.dataset.singular
                             : unit.dataset.plural;
                     }
-
+        
                 });
-
+        
                 batchDescription.textContent =
                     `Making ${batches} ${batches === 1 ? "batch" : "batches"}!`;
-
+        
             }
-
-
+        
+        
             // PLUS BUTTON
-
+        
             plus.addEventListener("click", function() {
-
+        
                 batchInput.value = Math.min(10, Number(batchInput.value || 0) + 1);
-
+        
                 updateScaler();
-
+        
             });
-
-
+        
+        
             // MINUS BUTTON
-
+        
             minus.addEventListener("click", function() {
-
+        
                 batchInput.value = Math.max(0.5, Number(batchInput.value || 0.5) - 1);
-
+        
                 updateScaler();
-
+        
             });
-
-
+        
+        
             // MANUAL INPUT
-
+        
             batchInput.addEventListener("input", updateScaler);
-
-
+        
+        
             // INITIAL SCALER UPDATE
-
+        
             updateScaler();
-
-
+        
+        
             // OVEN TIMER
-
+        
             const timerDisplay = document.getElementById("timer-display");
             const timerStart = document.getElementById("timer-start");
             const timerPause = document.getElementById("timer-pause");
             const timerReset = document.getElementById("timer-reset");
             const timerMessage = document.getElementById("timer-message");
-
+        
             const timerPlus = document.getElementById("timer-plus");
             const timerMinus = document.getElementById("timer-minus");
-
+        
             let timeLeft = 25 * 60;
             let timerInterval = null;
-
-
+        
+        
+            // OVEN TIMER SOUND
+        
+            const ovenSound = new Audio("OvenTimerDone.mp3");
+        
+            ovenSound.preload = "auto";
+        
+            const timerStopSound = document.getElementById("timer-stop-sound");
+        
+        
+            // PLAY SOUND
+        
+            function playOvenSound() {
+        
+                ovenSound.currentTime = 0;
+        
+                ovenSound.play().catch(function(error) {
+        
+                    console.log("Sound playback was blocked:", error);
+        
+                });
+        
+            }
+        
+        
             // UPDATE TIMER DISPLAY
-
+        
             function updateTimerDisplay() {
-
+        
                 const minutes = Math.floor(timeLeft / 60);
                 const seconds = timeLeft % 60;
-
+        
                 timerDisplay.textContent =
                     `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-
+        
             }
-
-
+        
+        
             // START
-
+        
             timerStart.addEventListener("click", function() {
-
+        
                 if (timerInterval !== null || timeLeft === 0) return;
-
+        
                 timerMessage.textContent = "Scones are baking! 🫐";
-
+        
                 timerInterval = setInterval(function() {
-
+        
                     timeLeft--;
-
+        
                     updateTimerDisplay();
-
+        
                     if (timeLeft === 0) {
-
+        
                         clearInterval(timerInterval);
                         timerInterval = null;
-
+        
                         timerMessage.textContent = "DING! Your scones are ready! 🎉";
-
+        
+                        playOvenSound();
+        
                     }
-
+        
                 }, 1000);
-
+        
             });
-
-
+        
+        
             // PAUSE
-
+        
             timerPause.addEventListener("click", function() {
-
+        
                 clearInterval(timerInterval);
                 timerInterval = null;
-
+        
                 timerMessage.textContent = "Timer paused.";
-
+        
             });
-
-
+        
+        
             // RESET
-
+        
             timerReset.addEventListener("click", function() {
-
+        
                 clearInterval(timerInterval);
                 timerInterval = null;
-
+        
+                ovenSound.pause();
+                ovenSound.currentTime = 0;
+        
                 timeLeft = 25 * 60;
-
+        
                 updateTimerDisplay();
-
+        
                 timerMessage.textContent = "Ready to bake!";
-
+        
             });
-
-
+        
+        
+            // STOP SOUND
+        
+            timerStopSound.addEventListener("click", function() {
+        
+                ovenSound.pause();
+        
+                ovenSound.currentTime = 0;
+        
+            });
+        
+        
             // ADD ONE MINUTE
-
+        
             timerPlus.addEventListener("click", function() {
-
+        
                 timeLeft += 60;
-
+        
                 updateTimerDisplay();
-
+        
                 timerMessage.textContent = "Time increased!";
-
+        
             });
-
-
+        
+        
             // REMOVE ONE MINUTE
-
+        
             timerMinus.addEventListener("click", function() {
-
+        
                 timeLeft = Math.max(0, timeLeft - 60);
-
+        
                 updateTimerDisplay();
-
+        
                 if (timeLeft === 0) {
-
+        
                     clearInterval(timerInterval);
                     timerInterval = null;
-
+        
                     timerMessage.textContent = "DING! Your scones are ready! 🎉";
-
+        
+                    playOvenSound();
+        
                 } else {
-
+        
                     timerMessage.textContent = "Time decreased!";
-
+        
                 }
-
+        
             });
-
-
+        
+        
             // INITIAL TIMER DISPLAY
-
+        
             updateTimerDisplay();
-
-
+        
+        
             // BAKING CHECKLIST
-
+        
             const checklistItems = document.querySelectorAll(".checklist-item");
-
+        
             const progressText = document.getElementById("progress");
             const progressBar = document.getElementById("progress-bar");
             const checklistReset = document.getElementById("checklist-reset");
-
+        
             const totalSteps = checklistItems.length;
-
-
+        
+        
             // UPDATE PROGRESS
-
+        
             function updateProgress() {
-
+        
                 const completed = document.querySelectorAll(
                     ".checklist-item input:checked"
                 ).length;
-
+        
                 progressBar.value = completed;
                 progressBar.max = totalSteps;
-
+        
                 progressText.textContent =
                     `${completed}/${totalSteps} steps completed!`;
-
+        
                 if (completed === totalSteps) {
-
+        
                     progressText.textContent =
                         "All done! Enjoy your blueberry scones! 🫐🎉";
-
+        
                 }
-
+        
             }
-
-
+        
+        
             // CREATE CHECKBOXES
-
+        
             checklistItems.forEach(function(item, index) {
-
+        
                 const checkbox = document.createElement("input");
-
+        
                 checkbox.type = "checkbox";
-
+        
                 // Only the first step starts unlocked
                 checkbox.disabled = index !== 0;
-
+        
                 item.prepend(checkbox);
-
+        
                 checkbox.addEventListener("change", function() {
-
+        
                     // Unchecking a step also unchecks every later step
                     if (!checkbox.checked) {
-
+        
                         checklistItems.forEach(function(laterItem, laterIndex) {
-
+        
                             if (laterIndex > index) {
-
+        
                                 laterItem.querySelector("input").checked = false;
-
+        
                             }
-
+        
                         });
-
+        
                     }
-
+        
                     // Lock or unlock steps based on the previous step
                     checklistItems.forEach(function(currentItem, currentIndex) {
-
+        
                         const currentCheckbox = currentItem.querySelector("input");
-
+        
                         if (currentIndex === 0) {
                             currentCheckbox.disabled = false;
                         } else {
-
+        
                             const previousCheckbox =
                                 checklistItems[currentIndex - 1].querySelector("input");
-
+        
                             currentCheckbox.disabled = !previousCheckbox.checked;
-
+        
                         }
-
+        
                     });
-
+        
                     updateProgress();
-
+        
                 });
-
+        
             });
-
-
+        
+        
             // RESET CHECKLIST
-
+        
             checklistReset.addEventListener("click", function() {
-
+        
                 checklistItems.forEach(function(item, index) {
-
+        
                     const checkbox = item.querySelector("input");
-
+        
                     checkbox.checked = false;
                     checkbox.disabled = index !== 0;
-
+        
                 });
-
+        
                 updateProgress();
-
+        
             });
-
-
+        
+        
             // INITIAL CHECKLIST UPDATE
-
+        
             updateProgress();
-
-
+        
+        
             // INGREDIENT CHECKLIST
-
+        
             const ingredientItems = document.querySelectorAll(".ingredient-item");
-
-
+        
+        
             // CREATE INGREDIENT CHECKBOXES
-
+        
             ingredientItems.forEach(function(item) {
-
+        
                 const checkbox = document.createElement("input");
-
+        
                 checkbox.type = "checkbox";
-
+        
                 item.prepend(checkbox);
-
+        
             });
-
+        
         </script>
 
     </body>
